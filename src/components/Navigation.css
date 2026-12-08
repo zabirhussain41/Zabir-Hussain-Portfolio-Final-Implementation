@@ -1,0 +1,20 @@
+.nav { position: fixed; z-index: 900; top: 0; left: 0; right: 0; height: 78px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 clamp(18px, 4vw, 58px); color: var(--text); background: rgba(5,5,5,.64); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
+.nav-logo { display: flex; align-items: center; gap: 12px; width: max-content; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.nav-logo span { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--green); }
+.nav-links { display: flex; align-items: center; gap: 30px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+.nav-links a { position: relative; color: rgba(247,242,232,.75); transition: color .25s var(--ease); }
+.nav-links a:hover { color: var(--text); }
+.nav-links a::after { position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: var(--green); content: ""; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-action { justify-self: end; padding: 12px 17px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+.nav-action:hover { border-color: var(--green); background: var(--green); color: var(--text-dark); }
+.nav-menu { display: none; justify-self: end; color: var(--text); background: transparent; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 880px) {
+  .nav { grid-template-columns: 1fr auto; height: 70px; }
+  .nav-action { display: none; }
+  .nav-menu { display: block; }
+  .nav-links { position: fixed; top: 70px; left: 12px; right: 12px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; border: 1px solid var(--line); border-radius: 22px; background: rgba(5,5,5,.94); }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 18px 12px; border-bottom: 1px solid var(--line); }
+  .nav-links a:last-child { border-bottom: 0; }
+}
